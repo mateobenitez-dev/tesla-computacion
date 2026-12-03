@@ -67,7 +67,7 @@ export default function ContactoPage() {
           Dónde <span className="text-[#1c62ff]">estamos</span>
         </h2>
         <p className="mb-6 text-center text-sm text-[#8b9bb4]">
-          Barrio Constituyentes, Santa Fe Capital · Visitanos en nuestro
+          Francia 2903, Barrio Constituyentes, Santa Fe Capital · Visitanos en nuestro
           taller
         </p>
         <div className="overflow-hidden rounded-2xl border border-white/10 bg-[rgba(10,20,40,0.85)] shadow-2xl">
