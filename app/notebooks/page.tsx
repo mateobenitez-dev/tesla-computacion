@@ -6,7 +6,10 @@ import { FadeIn } from "@/components/fade-in";
 import { ShieldCheck, Truck, Wrench } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "Notebooks | Tesla Computación",
+  title: "Notebooks",
+  description:
+    "Notebooks gaming y de oficina como dealer oficial NetComeX. Asesoramiento y venta en Tesla Computación, Santa Fe Capital.",
+  alternates: { canonical: "/notebooks" },
 };
 
 const VENTAJAS = [

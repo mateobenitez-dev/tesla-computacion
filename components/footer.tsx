@@ -43,7 +43,7 @@ export function Footer() {
             rel="noreferrer"
             className="underline decoration-white/30 underline-offset-4 hover:text-white"
           >
-            Barrio Constituyentes, Santa Fe Capital
+            Francia 2903, Barrio Constituyentes, Santa Fe Capital
           </a>
         </p>
       </div>

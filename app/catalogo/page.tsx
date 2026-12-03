@@ -3,7 +3,10 @@ import { getAllProducts } from "@/lib/db";
 import { CatalogoGrid } from "@/components/catalogo-grid";
 
 export const metadata: Metadata = {
-  title: "Catálogo | Tesla Computación",
+  title: "Catálogo",
+  description:
+    "Catálogo de componentes de PC con stock real: procesadores, placas de video, RAM, gabinetes, fuentes y más. Tesla Computación, Santa Fe.",
+  alternates: { canonical: "/catalogo" },
 };
 
 export const dynamic = "force-dynamic";
