@@ -10,7 +10,10 @@ import {
 import { FadeIn } from "@/components/fade-in";
 
 export const metadata: Metadata = {
-  title: "Contacto | Tesla Computación",
+  title: "Contacto",
+  description:
+    "Contactá a Tesla Computación por WhatsApp o visitanos en el taller en Barrio Constituyentes, Santa Fe Capital. Service, upgrades y armado de PC.",
+  alternates: { canonical: "/contacto" },
 };
 
 const FAQS = [

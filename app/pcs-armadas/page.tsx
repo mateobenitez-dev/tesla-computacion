@@ -3,7 +3,10 @@ import { getAllPcsArmadas } from "@/lib/db";
 import { PcsArmadasGrid } from "@/components/pcs-armadas-grid";
 
 export const metadata: Metadata = {
-  title: "PCs Armadas | Tesla Computación",
+  title: "PCs Armadas",
+  description:
+    "PCs armadas listas para usar, gamer y de oficina, con foto, precio y componentes. Tesla Computación, Santa Fe Capital.",
+  alternates: { canonical: "/pcs-armadas" },
 };
 
 export const dynamic = "force-dynamic";

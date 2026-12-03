@@ -2,7 +2,7 @@
 
 Sitio web para un local de venta, armado y service de PCs en Santa Fe, Argentina.
 
-**En vivo:** https://tesla-computacion.vercel.app
+**En vivo:** https://teslacomputacion.com.ar
 
 ![Inicio de Tesla Computación](docs/captura.jpg)
 
