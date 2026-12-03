@@ -22,7 +22,9 @@ export function loadKnowledge(dir) {
 }
 
 export function buildSystemPrompt(config, catalogText = '') {
-  const persona = fs.readFileSync(config.paths.persona, 'utf8').trim();
+  let persona = fs.readFileSync(config.paths.persona, 'utf8').trim();
+  const estilo = path.join(path.dirname(config.paths.persona), 'estilo-coqui.md');
+  if (fs.existsSync(estilo)) persona += `\n\n${fs.readFileSync(estilo, 'utf8').trim()}`;
   const kb = loadKnowledge(config.paths.knowledgeDir) || '(vacía: derivá todo a Coqui)';
   // Contenido estable primero para que el prompt caching funcione;
   // el catálogo (cambia cada tanto) va en un bloque aparte al final.
