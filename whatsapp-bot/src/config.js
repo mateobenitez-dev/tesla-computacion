@@ -9,6 +9,8 @@ function bool(v, def = false) {
   return ['1', 'true', 'yes', 'si', 'sí'].includes(String(v).toLowerCase());
 }
 
+const PROVIDER = (process.env.LLM_PROVIDER || 'openai').toLowerCase();
+
 export const config = {
   root: ROOT,
   port: Number(process.env.PORT || 3000),
@@ -20,9 +22,14 @@ export const config = {
   waAppSecret: process.env.WA_APP_SECRET || '',
   graphVersion: process.env.WA_GRAPH_VERSION || 'v23.0',
 
-  // Anthropic
-  anthropicModel: process.env.ANTHROPIC_MODEL || 'claude-opus-5-5',
-  anthropicEffort: process.env.ANTHROPIC_EFFORT || 'low',
+  // IA: openai (por defecto) o anthropic
+  llmProvider: PROVIDER,
+  model: process.env.LLM_MODEL || (PROVIDER === 'anthropic' ? 'claude-sonnet-5-5' : 'gpt-6.1-terra'),
+  reasoningEffort: process.env.LLM_REASONING_EFFORT || '', // vacío = el default del modelo
+  priceIn: Number(process.env.LLM_PRICE_IN || 0), // USD por millón de tokens (opcional)
+  priceOut: Number(process.env.LLM_PRICE_OUT || 0),
+  // Tope de gasto mensual en USD. Al llegar, el bot deja de contestar y Coqui responde a mano. 0 = sin tope.
+  monthlyBudgetUsd: Number(process.env.MONTHLY_BUDGET_USD ?? 0),
 
   // Catálogo en vivo (web de Tesla Computación). Sin precios: se descartan antes del modelo.
   catalogApiBase: process.env.CATALOG_API_BASE ?? 'https://tesla-computacion.vercel.app',
@@ -59,6 +66,9 @@ export function missingCredentials() {
   if (!config.waPhoneNumberId) missing.push('WA_PHONE_NUMBER_ID');
   if (!config.waVerifyToken) missing.push('WA_VERIFY_TOKEN');
   if (!config.waAppSecret) missing.push('WA_APP_SECRET');
-  if (!config.mockLlm && !process.env.ANTHROPIC_API_KEY) missing.push('ANTHROPIC_API_KEY');
+  if (!config.mockLlm) {
+    const key = config.llmProvider === 'anthropic' ? 'ANTHROPIC_API_KEY' : 'OPENAI_API_KEY';
+    if (!process.env[key]) missing.push(key);
+  }
   return missing;
 }

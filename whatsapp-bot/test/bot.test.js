@@ -107,3 +107,25 @@ test('el catálogo que ve el modelo no tiene precios', () => {
   assert.match(text, /RTX 3060 12GB \[agotado/);
   assert.doesNotMatch(text, /180000|950000|precio/i);
 });
+
+test('con el tope mensual alcanzado no llama a la IA y avisa una vez', async () => {
+  const store = new Store(null);
+  let calls = 0;
+  const notified = [];
+  const bot = createBot({
+    config: { ...baseConfig, monthlyBudgetUsd: 1, model: 'gpt-6-luna' },
+    store,
+    excluded: new Set(),
+    whatsapp: { sendText: async () => {} },
+    respond: async () => (calls++, { reply: 'hola', needs_coqui: false, reason: '', usage: { input: 1e7, output: 0 } }),
+    notify: async (i) => notified.push(i),
+    log: {},
+  });
+  await feed(bot, msg('5493420000001', 'hola'));
+  assert.equal(calls, 1);
+  assert.ok(store.monthSpend().usd >= 1);
+  await feed(bot, msg('5493420000002', 'hola'));
+  await feed(bot, msg('5493420000003', 'hola'));
+  assert.equal(calls, 1, 'no vuelve a llamar a la IA');
+  assert.equal(notified.length, 1, 'avisa una sola vez');
+});

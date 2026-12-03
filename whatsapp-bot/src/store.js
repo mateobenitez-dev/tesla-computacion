@@ -9,7 +9,7 @@ const MAX_PROCESSED_IDS = 5000;
 export class Store {
   constructor(file) {
     this.file = file;
-    this.data = { chats: {}, knownNumbers: {}, processedIds: [] };
+    this.data = { chats: {}, knownNumbers: {}, processedIds: [], spend: {} };
     if (file && fs.existsSync(file)) {
       this.data = { ...this.data, ...JSON.parse(fs.readFileSync(file, 'utf8')) };
     }
@@ -78,6 +78,27 @@ export class Store {
 
   isKnown(waId) {
     return Boolean(this.data.knownNumbers[waId]);
+  }
+
+  // Gasto estimado de la IA por mes (clave AAAA-MM).
+  monthKey(now = new Date()) {
+    return now.toISOString().slice(0, 7);
+  }
+
+  addSpend(usd, usage = {}) {
+    this.data.spend ||= {};
+    const m = (this.data.spend[this.monthKey()] ||= { usd: 0, input: 0, output: 0, calls: 0, budgetNotified: false });
+    m.usd += usd;
+    m.input += usage.input || 0;
+    m.output += usage.output || 0;
+    m.calls += 1;
+    this.save();
+    return m;
+  }
+
+  monthSpend() {
+    this.data.spend ||= {};
+    return (this.data.spend[this.monthKey()] ||= { usd: 0, input: 0, output: 0, calls: 0, budgetNotified: false });
   }
 
   pause(waId, hours, reason) {

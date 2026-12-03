@@ -1,7 +1,7 @@
 # Bot de WhatsApp — Tesla Computación
 
 Responde las consultas que llegan por WhatsApp (sobre todo desde los anuncios de Meta) **como si fuera Coqui**,
-usando la **WhatsApp Cloud API oficial de Meta** (sin QR ni dispositivo vinculado) y **Claude** (Anthropic).
+usando la **WhatsApp Cloud API oficial de Meta** (sin QR ni dispositivo vinculado) y **OpenAI** (modelo `gpt-6.1-terra` por defecto; también puede usar Claude cambiando `LLM_PROVIDER`).
 
 Es un proceso Node aparte de la web: la web sigue en Vercel y el bot corre en un servidor que esté siempre prendido
 (VPS, Railway, Render, Fly.io, etc.). Lee el catálogo de la web por sus APIs públicas.
@@ -20,14 +20,14 @@ Es un proceso Node aparte de la web: la web sigue en Vercel y el bot corre en un
 | Si Coqui escribe en un chat desde su celular, el bot se calla | Con coexistencia, Meta manda un webhook `smb_message_echoes` por cada mensaje que Coqui envía desde la app; el bot pausa ese chat (para siempre por defecto, configurable) |
 | Demora natural | `REPLY_DELAY_SEC` (20 s por defecto, variable) + espera a que el cliente termine de escribir |
 
-Otras cosas: verificación de firma de Meta, deduplicación de webhooks, límite de respuestas por chat,
+Otras cosas: estimación del gasto mensual de la IA (con tope opcional `MONTHLY_BUDGET_USD`), verificación de firma de Meta, deduplicación de webhooks, límite de respuestas por chat,
 historial por conversación, recarga automática de la lista de excluidos.
 
 ## Probarlo sin cuentas reales
 
 ```bash
 npm install
-npm test                                   # 9 tests de las reglas
+npm test                                   # 10 tests de las reglas
 cp .env.example .env                       # dejar DRY_RUN=true
 MOCK_LLM=true CATALOG_FIXTURE=test/fixtures/catalogo.json npm start
 # en otra terminal:
@@ -35,13 +35,13 @@ npm run simulate -- msg 5493421234567 "Hola, arreglan PS5?"
 npm run simulate -- coqui 5493421234567 "Hola! te atiendo yo"   # el bot se calla en ese chat
 ```
 
-Con `ANTHROPIC_API_KEY` cargada y `MOCK_LLM=false` responde Claude de verdad (sigue sin mandar nada a WhatsApp mientras `DRY_RUN=true`).
+Con `OPENAI_API_KEY` cargada y `MOCK_LLM=false` responde la IA de verdad (sigue sin mandar nada a WhatsApp mientras `DRY_RUN=true`).
 
 ## Ponerlo en marcha (cuando estén las credenciales)
 
 1. **Meta**: crear una App en developers.facebook.com con el producto WhatsApp, y sumar el número de Coqui
    **en modo coexistencia** (Embedded Signup "WhatsApp Business app", así sigue usando la app en el celular).
-2. Completar `.env` (ver `.env.example`): `WA_ACCESS_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET`, `ANTHROPIC_API_KEY`.
+2. Completar `.env` (ver `.env.example`): `WA_ACCESS_TOKEN`, `WA_PHONE_NUMBER_ID`, `WA_VERIFY_TOKEN`, `WA_APP_SECRET`, `OPENAI_API_KEY`.
 3. Deployar el bot con HTTPS público y configurar el webhook en Meta: URL `https://TU-DOMINIO/webhook` y el mismo `WA_VERIFY_TOKEN`.
 4. Suscribir los campos del webhook: `messages`, `smb_message_echoes`, `smb_app_state_sync`, `history`.
    Ojo: `history` y `smb_app_state_sync` hay que recibirlos dentro de los 7 días del onboarding.
@@ -59,7 +59,7 @@ npm run admin -- conocidos           # números que el bot ignora
 ## Datos que salen a terceros
 
 - **Meta** (WhatsApp Cloud API): los mensajes, como cualquier chat de WhatsApp Business.
-- **Anthropic**: el historial reciente del chat (hasta `HISTORY_WINDOW` mensajes), el prompt y el catálogo sin precios.
+- **OpenAI** (o Anthropic si se cambia el proveedor): el historial reciente del chat (hasta `HISTORY_WINDOW` mensajes), el prompt y el catálogo sin precios.
 - Nada más. El historial se guarda localmente en `data/store.json` (no se sube al repo).
 
 ## Por qué no wa-agent

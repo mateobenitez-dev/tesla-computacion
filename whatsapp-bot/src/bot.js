@@ -1,5 +1,6 @@
 // Núcleo: recibe eventos del webhook y decide qué hacer con cada uno.
 import { normalizeNumber, shouldRespond, containsPrice, containsTimeframe } from './rules.js';
+import { estimateCost } from './llm.js';
 
 
 export function createBot({ config, store, excluded, whatsapp, respond, notify, log = console }) {
@@ -21,10 +22,27 @@ export function createBot({ config, store, excluded, whatsapp, respond, notify, 
         return;
       }
       const chat = store.chat(waId);
+
+      // Tope de gasto mensual: si se llegó, no se llama a la IA y Coqui responde a mano.
+      if (config.monthlyBudgetUsd > 0 && store.monthSpend().usd >= config.monthlyBudgetUsd) {
+        const m = store.monthSpend();
+        log.warn?.(`[${waId}] tope mensual alcanzado (US$${m.usd.toFixed(2)}); no respondo`);
+        if (!m.budgetNotified) {
+          m.budgetNotified = true;
+          store.save();
+          await notify({ waId: '-', reason: `Se llegó al tope de US$${config.monthlyBudgetUsd} del mes: el bot no contesta hasta el mes que viene.` });
+        }
+        return;
+      }
+
       let out = await respond(chat.messages);
       if (!out) return;
+      if (out.usage) {
+        const m = store.addSpend(estimateCost(config, out.usage), out.usage);
+        log.info?.(`[${waId}] tokens ${out.usage.input}/${out.usage.output} · gasto del mes US$${m.usd.toFixed(3)}`);
+      }
 
-      // Coqui pudo haber intervenido mientras Claude pensaba.
+      // Coqui pudo haber intervenido mientras la IA pensaba.
       if (store.isPaused(waId)) {
         log.info?.(`[${waId}] Coqui intervino durante la generación; descarto respuesta`);
         return;

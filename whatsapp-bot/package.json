@@ -2,7 +2,7 @@
   "name": "tesla-whatsapp-bot",
   "version": "0.1.0",
   "private": true,
-  "description": "Bot de consultas de WhatsApp para Tesla Computación (Cloud API oficial de Meta + Claude)",
+  "description": "Bot de consultas de WhatsApp para Tesla Computación (Cloud API oficial de Meta + OpenAI o Claude)",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "1.16.0",
+    "openai": "^7.69.0",
     "zod": "^4.6.7"
   }
 }
