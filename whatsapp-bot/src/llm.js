@@ -149,5 +149,5 @@ async function mockResponder(history) {
   if (/precio|cu[aá]nto (sale|cuesta|est[aá]|tarda|demora)|valor/i.test(last)) {
     return { reply: '', needs_coqui: true, reason: 'pide precio' };
   }
-  return { reply: `[MOCK] Hola! Soy Coqui. Recibí: "${last.slice(0, 80)}"`, needs_coqui: false, reason: '' };
+  return { reply: `[MOCK] ¡Hola! ¿Cómo va? Recibí: "${last.slice(0, 80)}"`, needs_coqui: false, reason: '' };
 }
