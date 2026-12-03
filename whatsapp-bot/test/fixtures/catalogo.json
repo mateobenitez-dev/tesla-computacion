@@ -1,0 +1,11 @@
+{
+  "productos": [
+    {"id":"cpu-5600g","categoria":"cpu","nombre":"AMD Ryzen 5 5600G","stock":3,"gama":"media","specs":"6 núcleos / 12 hilos, AM4","precio_estimado":180000,"estado":"Disponible","has_igpu":1},
+    {"id":"cpu-12400f","categoria":"cpu","nombre":"Intel Core i5-12400F","stock":1,"gama":"media","specs":"6 núcleos, LGA1700","precio_estimado":170000,"estado":"Disponible","has_igpu":0},
+    {"id":"gpu-3060","categoria":"gpu","nombre":"RTX 3060 12GB","stock":0,"gama":"media","specs":"12 GB GDDR6","precio_estimado":450000,"estado":"Agotado","has_igpu":0},
+    {"id":"uso-gaming","categoria":"uso","nombre":"Gaming","stock":99,"gama":"media","specs":null,"precio_estimado":0,"estado":"Disponible","has_igpu":0}
+  ],
+  "pcs": [
+    {"id":"pc-gamer","nombre":"PC Gamer Tesla","precio":950000,"componentes":"Ryzen 5 5600G, 16GB RAM, SSD 1TB","stock":2,"estado":"Disponible"}
+  ]
+}
