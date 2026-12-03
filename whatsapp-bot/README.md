@@ -67,3 +67,14 @@ npm run admin -- conocidos           # números que el bot ignora
 [wa-agent](https://github.com/ibrahimhajjaj/wa-agent) se conecta solo vía Baileys (WhatsApp Web no oficial, escaneando QR),
 no soporta la Cloud API, y como dispositivo vinculado no recibe los avisos de coexistencia. Además arriesga un bloqueo del número.
 Este bot toma sus mejores ideas (memoria por chat, cola por chat, rate limit, handoff) sobre la API oficial.
+
+## Panel de administración
+
+En el admin de la web hay una pestaña **Bot WhatsApp** para Coqui: prender/apagar el bot, ver los chats que esperan
+su respuesta, reactivar o callar al bot en un chat, cargar números excluidos, leer las conversaciones y ver el gasto del mes.
+
+Para activarla:
+1. En el bot: `BOT_ADMIN_TOKEN=<clave larga>` (generar con `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`).
+2. En la web (Vercel > Settings > Environment Variables): `BOT_API_URL=https://url-del-bot` y la misma `BOT_ADMIN_TOKEN`.
+
+La clave nunca llega al navegador: la web la usa desde el servidor, detrás del login de admin.

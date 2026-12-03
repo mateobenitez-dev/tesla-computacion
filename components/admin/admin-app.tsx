@@ -9,9 +9,10 @@ import type { BannerMensaje, PcArmada, Producto } from "@/lib/types";
 import { AdminDashboard } from "./admin-dashboard";
 import { PcsDashboard } from "./pcs-dashboard";
 import { BannerDashboard } from "./banner-dashboard";
+import { BotDashboard } from "./bot-dashboard";
 
 type Status = "loading" | "out" | "in";
-type Section = "productos" | "pcs" | "banner";
+type Section = "productos" | "pcs" | "banner" | "bot";
 
 export function AdminApp() {
   const [status, setStatus] = useState<Status>("loading");
@@ -111,7 +112,7 @@ export function AdminApp() {
   return (
     <div className="mx-auto max-w-6xl px-5 pt-10">
       <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex gap-2 rounded-full border border-white/15 bg-white/5 p-1">
+        <div className="flex max-w-full gap-2 overflow-x-auto rounded-full border border-white/15 bg-white/5 p-1 [&>button]:shrink-0 [&>button]:whitespace-nowrap">
           <button
             onClick={() => setSection("productos")}
             className={cn(
@@ -145,6 +146,17 @@ export function AdminApp() {
           >
             Banner
           </button>
+          <button
+            onClick={() => setSection("bot")}
+            className={cn(
+              "rounded-full px-4 py-1.5 text-xs font-semibold transition",
+              section === "bot"
+                ? "bg-[#1c62ff] text-white"
+                : "text-[#8b9bb4] hover:text-white"
+            )}
+          >
+            Bot WhatsApp
+          </button>
         </div>
         <Button variant="outline" onClick={handleLogout}>
           Cerrar Sesión
@@ -158,6 +170,7 @@ export function AdminApp() {
       {section === "banner" && (
         <BannerDashboard mensajes={mensajes} onRefresh={loadBanner} />
       )}
+      {section === "bot" && <BotDashboard />}
     </div>
   );
 }

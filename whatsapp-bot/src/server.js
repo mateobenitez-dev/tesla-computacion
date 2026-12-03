@@ -7,6 +7,7 @@ import { createWhatsApp, verifySignature, parseWebhook } from './whatsapp.js';
 import { createResponder } from './llm.js';
 import { createBot, createNotifier } from './bot.js';
 import { createCatalog } from './catalog.js';
+import { handleAdmin } from './admin-api.js';
 
 const log = {
   info: (...a) => console.log(new Date().toISOString(), ...a),
@@ -25,6 +26,8 @@ export function createApp(overrides = {}) {
 
   const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://localhost');
+
+    if (await handleAdmin(req, res, url, { config: cfg, store, getFileExcluded: () => excluded })) return;
 
     if (req.method === 'GET' && url.pathname === '/health') {
       res.writeHead(200, { 'Content-Type': 'application/json' });

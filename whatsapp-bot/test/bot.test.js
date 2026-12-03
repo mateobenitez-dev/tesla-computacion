@@ -129,3 +129,20 @@ test('con el tope mensual alcanzado no llama a la IA y avisa una vez', async () 
   assert.equal(calls, 1, 'no vuelve a llamar a la IA');
   assert.equal(notified.length, 1, 'avisa una sola vez');
 });
+
+test('apagado desde el panel no responde', async () => {
+  const { bot, sent, store } = setup();
+  store.setEnabled(false);
+  await feed(bot, msg('5493420000010', 'hola'));
+  assert.equal(sent.length, 0);
+  store.setEnabled(true);
+  await feed(bot, msg('5493420000011', 'hola'));
+  assert.equal(sent.length, 1);
+});
+
+test('excluido desde el panel no responde', async () => {
+  const { bot, sent, store } = setup();
+  store.addExcluded('5493420000012', 'proveedor');
+  await feed(bot, msg('5493420000012', 'hola'));
+  assert.equal(sent.length, 0);
+});

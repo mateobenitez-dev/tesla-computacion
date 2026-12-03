@@ -9,7 +9,7 @@ const MAX_PROCESSED_IDS = 5000;
 export class Store {
   constructor(file) {
     this.file = file;
-    this.data = { chats: {}, knownNumbers: {}, processedIds: [], spend: {} };
+    this.data = { chats: {}, knownNumbers: {}, processedIds: [], spend: {}, excluded: {}, settings: { enabled: true } };
     if (file && fs.existsSync(file)) {
       this.data = { ...this.data, ...JSON.parse(fs.readFileSync(file, 'utf8')) };
     }
@@ -78,6 +78,32 @@ export class Store {
 
   isKnown(waId) {
     return Boolean(this.data.knownNumbers[waId]);
+  }
+
+  // Bot prendido/apagado desde el panel.
+  isEnabled() {
+    return this.data.settings?.enabled !== false;
+  }
+
+  setEnabled(enabled) {
+    this.data.settings = { ...(this.data.settings || {}), enabled: Boolean(enabled) };
+    this.save();
+  }
+
+  // Números excluidos cargados desde el panel (se suman a los del archivo).
+  addExcluded(waId, note = '') {
+    this.data.excluded ||= {};
+    this.data.excluded[waId] = { note, at: Date.now() };
+    this.save();
+  }
+
+  removeExcluded(waId) {
+    if (this.data.excluded) delete this.data.excluded[waId];
+    this.save();
+  }
+
+  isExcluded(waId) {
+    return Boolean(this.data.excluded?.[waId]);
   }
 
   // Gasto estimado de la IA por mes (clave AAAA-MM).

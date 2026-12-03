@@ -36,6 +36,9 @@ export const config = {
   catalogFixture: process.env.CATALOG_FIXTURE || '', // JSON local para pruebas sin red
   catalogTtlMs: Number(process.env.CATALOG_TTL_MIN ?? 10) * 60_000,
 
+  // Clave de la API privada del panel (/admin/...). Vacía = panel desactivado.
+  adminToken: process.env.BOT_ADMIN_TOKEN || '',
+
   // Comportamiento
   dryRun: bool(process.env.DRY_RUN, true), // por defecto NO envía nada a WhatsApp
   mockLlm: bool(process.env.MOCK_LLM, false), // respuestas falsas, sin llamar a Claude

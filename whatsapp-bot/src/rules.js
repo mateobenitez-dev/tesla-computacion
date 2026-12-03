@@ -6,6 +6,9 @@ import fs from 'node:fs';
 export function normalizeNumber(raw) {
   let d = String(raw || '').replace(/\D/g, '');
   if (d.startsWith('00')) d = d.slice(2);
+  // Número local argentino escrito sin código de país: 0342 555-1234 / 342 555 1234 -> 5493425551234
+  if (d.startsWith('0') && d.length === 11) d = d.slice(1);
+  if (d.length === 10 && !d.startsWith('54')) d = '549' + d;
   if (d.startsWith('54') && !d.startsWith('549') && d.length === 12) d = '549' + d.slice(2);
   return d;
 }
@@ -28,7 +31,8 @@ export function loadExcluded(file) {
  */
 export function shouldRespond({ waId, store, excluded, config, now = Date.now() }) {
   const id = normalizeNumber(waId);
-  if (excluded.has(id)) return { respond: false, reason: 'numero_excluido' };
+  if (store.isEnabled && !store.isEnabled()) return { respond: false, reason: 'bot_apagado' };
+  if (excluded.has(id) || store.isExcluded?.(id)) return { respond: false, reason: 'numero_excluido' };
   if (store.isKnown(id)) return { respond: false, reason: 'contacto_conocido' };
   if (store.isPaused(id)) return { respond: false, reason: 'coqui_intervino' };
   const chat = store.data.chats[id];
