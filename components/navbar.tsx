@@ -5,6 +5,9 @@ import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { GorroNavidad } from "@/components/navidad/gorro";
+import { Guirnalda } from "@/components/navidad/guirnalda";
+import { useNavidad } from "@/components/navidad/use-navidad";
 
 const LINKS = [
   { href: "/#armatupc", label: "Armá tu PC" },
@@ -18,11 +21,12 @@ const LINKS = [
 
 export function Navbar() {
   const [open, setOpen] = useState(false);
+  const navidad = useNavidad();
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-[#020612]/90 backdrop-blur-md">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
-        <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
+        <Link href="/" className="relative flex items-center" onClick={() => setOpen(false)}>
           <Image
             src="/images/logo-blanco-solido.png"
             alt="Tesla Computación"
@@ -32,6 +36,9 @@ export function Navbar() {
             data-intro-target
             priority
           />
+          {navidad && (
+            <GorroNavidad className="absolute -top-[11px] -right-[10px] h-[22px] w-[25px] rotate-[18deg]" />
+          )}
         </Link>
 
         <nav className="hidden items-center gap-8 md:flex">
@@ -65,6 +72,8 @@ export function Navbar() {
           </AnimatePresence>
         </button>
       </div>
+
+      {navidad && <Guirnalda />}
 
       <AnimatePresence>
         {open && (
