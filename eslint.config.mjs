@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Bot de WhatsApp: proyecto Node aparte
+    "whatsapp-bot/**",
   ]),
 ]);
 

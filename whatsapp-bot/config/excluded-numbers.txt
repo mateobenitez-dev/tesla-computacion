@@ -1,0 +1,4 @@
+# Números a los que el bot NUNCA responde (contactos de Coqui: familia, amigos, proveedores).
+# Uno por línea, con código de país. Para celulares de Argentina: 549 + característica + número
+# (sin 0 ni 15). Ejemplo: 5491123456789
+# Se puede comentar con #.
