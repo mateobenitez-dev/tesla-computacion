@@ -222,3 +222,56 @@ html.intro-activa [data-intro-target] {
   opacity: 0;
   transition: none;
 }
+
+/* Skin navideña (components/navidad, se apaga en lib/navidad.ts) */
+@keyframes navidad-flip {
+  0% {
+    transform: perspective(120px) rotateX(-90deg);
+    opacity: 0.2;
+  }
+  60% {
+    transform: perspective(120px) rotateX(12deg);
+    opacity: 1;
+  }
+  100% {
+    transform: perspective(120px) rotateX(0deg);
+  }
+}
+.navidad-flip {
+  transform-origin: 50% 50%;
+  animation: navidad-flip 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+/* Las luces se prenden y se apagan de golpe, como una guirnalda real:
+   las pares y las impares se turnan, y cada color va con un pequeño desfase. */
+@keyframes navidad-titila {
+  0%,
+  45% {
+    opacity: 1;
+    filter: brightness(1.25);
+    box-shadow:
+      0 0 6px 2px currentColor,
+      0 0 14px 3px currentColor;
+  }
+  50%,
+  95% {
+    opacity: 0.18;
+    filter: brightness(0.6);
+    box-shadow: none;
+  }
+  100% {
+    opacity: 1;
+    filter: brightness(1.25);
+    box-shadow:
+      0 0 6px 2px currentColor,
+      0 0 14px 3px currentColor;
+  }
+}
+/* No se desactiva con "reducir movimiento": es un cambio de brillo, no un desplazamiento. */
+.navidad-luz {
+  animation: navidad-titila 1.2s steps(1, end) infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .navidad-flip {
+    animation: none;
+  }
+}

@@ -9,6 +9,8 @@ import { BannerRotativo } from "@/components/banner-rotativo";
 import { Footer } from "@/components/footer";
 import { FloatingSocials } from "@/components/floating-socials";
 import { Intro } from "@/components/intro";
+import { NavidadCountdownBanner } from "@/components/navidad/countdown-banner";
+import { Nieve } from "@/components/navidad/nieve";
 import { NEGOCIO, SITE_URL } from "@/lib/site";
 
 const inter = Inter({
@@ -113,6 +115,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Intro />
         <TooltipProvider>
           <BackgroundGlow />
+          {/* Skin navideña: se apaga en lib/navidad.ts */}
+          <NavidadCountdownBanner />
+          <Nieve />
           <BannerRotativo />
           <Navbar />
           <main className="flex-1">{children}</main>
